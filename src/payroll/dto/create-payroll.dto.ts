@@ -13,8 +13,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-
-const ATTENDANCE_STATUSES = ['Present', 'Late', 'Absent', 'MC', 'Off Day'] as const;
+import { ATTENDANCE_STATUSES } from '../../common/attendance-status';
 
 export class AttendanceDto {
   @IsDateString()
@@ -87,6 +86,10 @@ export class CreatePayslipDto {
   @IsIn(['draft', 'paid'])
   @IsOptional()
   status?: string;
+
+  @IsUUID()
+  @IsOptional()
+  attendance_sheet_id?: string;
 
   @IsArray()
   @ValidateNested({ each: true })
