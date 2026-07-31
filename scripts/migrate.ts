@@ -21,7 +21,7 @@ function encodeDbUrl(url: string): string {
   );
 }
 
-const MIGRATIONS = ['001_init.sql'];
+const MIGRATIONS = ['001_init.sql', '002_attendance_resource.sql'];
 
 async function migrate() {
   const client = new Client({ connectionString: encodeDbUrl(DATABASE_URL!) });
