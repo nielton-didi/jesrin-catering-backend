@@ -7,6 +7,7 @@ import { InvoicesModule } from './invoices/invoices.module';
 import { EmployeesModule } from './employees/employees.module';
 import { PayrollModule } from './payroll/payroll.module';
 import { CompanyModule } from './company/company.module';
+import { AttendanceModule } from './attendance/attendance.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { CompanyModule } from './company/company.module';
     EmployeesModule,
     PayrollModule,
     CompanyModule,
+    AttendanceModule,
   ],
 })
 export class AppModule {}
