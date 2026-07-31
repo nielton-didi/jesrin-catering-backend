@@ -5,8 +5,7 @@ import { CompanyService } from '../company/company.service';
 import { CreatePayslipDto } from './dto/create-payroll.dto';
 import { UpdatePayslipDto } from './dto/update-payroll.dto';
 import { UpdatePayslipStatusDto } from './dto/update-status.dto';
-
-const WORKING_STATUSES = ['Present', 'Late'];
+import { computeDaysWorked } from '../common/attendance-status';
 
 @Injectable()
 export class PayrollService {
@@ -49,9 +48,7 @@ export class PayrollService {
     damagesDeduction: number,
     otherDeduction: number,
   ) {
-    const daysWorked = attendance.filter((a) =>
-      WORKING_STATUSES.includes(a.status),
-    ).length;
+    const daysWorked = computeDaysWorked(attendance);
     const grossPay = dailyRate * daysWorked;
     const totalDeductions =
       lateDeduction + absentDeduction + damagesDeduction + otherDeduction;
@@ -88,7 +85,8 @@ export class PayrollService {
     const { attendance, ...fields } = dto;
 
     if (!fields.business_name) fields.business_name = company.name;
-    if (!fields.business_address) fields.business_address = company.address ?? '';
+    if (!fields.business_address)
+      fields.business_address = company.address ?? '';
 
     const attendanceRows = attendance ?? [];
     const { daysWorked, grossPay, totalDeductions, netPay } =
@@ -133,6 +131,13 @@ export class PayrollService {
         .from('payslip_attendance')
         .insert(rows);
       if (attError) throw new Error(attError.message);
+    }
+
+    if (fields.attendance_sheet_id) {
+      await this.supabase.db
+        .from('attendance_sheets')
+        .update({ generated_payslip_id: payslip.id })
+        .eq('id', fields.attendance_sheet_id);
     }
 
     return this.findOne(payslip.id);
@@ -192,6 +197,13 @@ export class PayrollService {
           .insert(rows);
         if (attError) throw new Error(attError.message);
       }
+    }
+
+    if (fields.attendance_sheet_id) {
+      await this.supabase.db
+        .from('attendance_sheets')
+        .update({ generated_payslip_id: id })
+        .eq('id', fields.attendance_sheet_id);
     }
 
     return this.findOne(id);

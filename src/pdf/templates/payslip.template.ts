@@ -155,7 +155,7 @@ ${data.employee.position ? `<div class="field-row"><span class="field-label">Pos
     </tr>
   </tbody>
 </table>
-<div class="hint">Status: Present / Late / Absent / MC / Off Day</div>
+<div class="hint">Status: Present / Late / Absent / MC / Off Day / Half-day</div>
 
 <div class="section-heading">Pay Summary</div>
 <table>
